@@ -1,0 +1,829 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --uk-blue: #1f3a5f;
+  --uk-blue-deep: #152a47;
+  --uk-blue-soft: #2e507d;
+  --uk-red: #c73e3a;
+  --uk-red-dark: #9e2d2a;
+  --uk-washi: #f2e6ce;
+  --uk-washi-light: #f8f0df;
+  --uk-washi-mid: #e6d7ba;
+  --uk-ink: #1c1c1c;
+  --uk-ink-soft: #433a33;
+  --uk-gold: #d9a441;
+  --uk-sunrise: #e8b578;
+  --uk-ghost: #6fc7b8;
+  --uk-ghost-dark: #2f7e72;
+
+  /* 懸掛式立體暖光提燈導覽（黃昏／白晝） */
+  --lantern-top: #faedd6;
+  --lantern-mid: #f4d9b5;
+  --lantern-edge: #dfc098;
+  --lantern-rib: rgba(110, 62, 34, 0.16);
+  --lantern-cap: #271d18;
+  --lantern-cap-trim: #b57e36;
+  --lantern-glow: 0 20px 44px -14px rgba(130, 52, 28, 0.24), inset 0 0 26px rgba(173, 118, 62, 0.22);
+  --lantern-ink: #221b17;
+  --lantern-ink-soft: #4a372a;
+  --lantern-accent: #92261a;
+  --lantern-tassel: #9b2c20;
+
+  /* 內文區塊共用色（淺色） */
+  --washi: #f2e6ce;
+  --washi-soft: #ebe0c8;
+  --parchment-band: #e4d4b4;
+  --ink-border: #c5b496;
+  --vermilion: #c73e3a;
+  --vermilion-hover: #a7312d;
+  --cta-text: #f8f0df;
+  --sumi: #1c1c1c;
+  --sumi-soft: #403630;
+  --sumi-muted: #5f5147;
+  --lantern-gold: #b57e36;
+}
+
+.dark {
+  /* 懸掛式立體暖光提燈導覽（入夜／逢魔時） */
+  --lantern-top: #4b291d;
+  --lantern-mid: #6b3824;
+  --lantern-edge: #321b14;
+  --lantern-rib: rgba(247, 224, 186, 0.18);
+  --lantern-cap: #141219;
+  --lantern-cap-trim: #e0a756;
+  --lantern-glow: 0 0 58px rgba(224, 114, 62, 0.36), 0 0 20px rgba(246, 196, 120, 0.2), inset 0 0 34px rgba(246, 174, 96, 0.18);
+  --lantern-ink: #f8eedc;
+  --lantern-ink-soft: #e8d5bc;
+  --lantern-accent: #f6c478;
+  --lantern-tassel: #c84b36;
+
+  /* 內文區塊共用色（入夜） */
+  --washi: #111d30;
+  --washi-soft: #17263d;
+  --parchment-band: #1e314d;
+  --ink-border: #324a6e;
+  --vermilion: #e06a4b;
+  --vermilion-hover: #ee8265;
+  --cta-text: #111d30;
+  --sumi: #f2e6ce;
+  --sumi-soft: #d4cbb8;
+  --sumi-muted: #a6b2c2;
+  --lantern-gold: #d9a441;
+}
+
+@theme inline {
+  --color-uk-blue: var(--uk-blue);
+  --color-uk-blue-deep: var(--uk-blue-deep);
+  --color-uk-red: var(--uk-red);
+  --color-uk-red-dark: var(--uk-red-dark);
+  --color-uk-washi: var(--uk-washi);
+  --color-uk-washi-light: var(--uk-washi-light);
+  --color-uk-washi-mid: var(--uk-washi-mid);
+  --color-uk-ink: var(--uk-ink);
+  --color-uk-ink-soft: var(--uk-ink-soft);
+  --color-uk-gold: var(--uk-gold);
+  --color-uk-sunrise: var(--uk-sunrise);
+  --color-uk-ghost: var(--uk-ghost);
+
+  --color-washi: var(--washi);
+  --color-washi-soft: var(--washi-soft);
+  --color-parchment-band: var(--parchment-band);
+  --color-ink-border: var(--ink-border);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-hover: var(--vermilion-hover);
+  --color-cta-text: var(--cta-text);
+  --color-sumi: var(--sumi);
+  --color-sumi-soft: var(--sumi-soft);
+  --color-sumi-muted: var(--sumi-muted);
+  --color-lantern-gold: var(--lantern-gold);
+
+  --font-brush: "LXGW WenKai TC", "Noto Serif TC", "DFKai-SB", "BiauKai", serif;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--washi);
+    color: var(--sumi);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--uk-red);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* 淡淡的和紙纖維紋理（純平塗，無光澤） */
+.washi-fiber,
+.washi-fiber-overlay {
+  background-image:
+    repeating-linear-gradient(
+      14deg,
+      rgba(28, 28, 28, 0.022) 0px,
+      rgba(28, 28, 28, 0.022) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      -21deg,
+      rgba(138, 108, 72, 0.036) 0px,
+      rgba(138, 108, 72, 0.036) 1px,
+      transparent 1px,
+      transparent 32px
+    ),
+    repeating-linear-gradient(
+      78deg,
+      rgba(28, 28, 28, 0.015) 0px,
+      rgba(28, 28, 28, 0.015) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+}
+
+/* 雲霞與巨浪緩慢飄動（原首頁木版畫） */
+@keyframes cloud-drift-left {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-16px, 2px, 0); }
+}
+
+@keyframes cloud-drift-right {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, -2px, 0); }
+}
+
+@keyframes wave-sway {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-18px, 8px, 0); }
+}
+
+@keyframes wave-sway-alt {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(16px, -6px, 0); }
+}
+
+@keyframes ghost-float {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+  50% { transform: translate3d(6px, -16px, 0); opacity: 0.96; }
+}
+
+/* 手工套色一格一格蓋印停頓感 */
+@keyframes stamp-pop {
+  0% { opacity: 0; transform: scale(1.28) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 百鬼越年圖：最後 10 分鐘提燈閃爍與鬼火聚集 */
+@keyframes lantern-flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  25% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+  75% { opacity: 0.8; transform: scale(0.98); }
+}
+
+@keyframes wisp-orbit {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.78; }
+  50% { transform: translate3d(0, -5px, 0); opacity: 1; }
+}
+
+@keyframes yokai-march {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes yokai-lookup {
+  0%, 100% { transform: rotate(-10deg) translate3d(0, -1px, 0); }
+  50% { transform: rotate(-16deg) translate3d(0, -4px, 0); }
+}
+
+@keyframes woodblock-firework {
+  0% { opacity: 1; transform: scale(0.18); }
+  65% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.26); }
+}
+
+@keyframes stamp-press {
+  0% { opacity: 0; transform: scale(1.4) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(0.96) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+.anim-cloud-left { animation: cloud-drift-left 18s ease-in-out infinite; }
+.anim-cloud-right { animation: cloud-drift-right 22s ease-in-out infinite; }
+.anim-wave-main { animation: wave-sway 6.8s ease-in-out infinite; }
+.anim-wave-sub { animation: wave-sway-alt 8.6s ease-in-out infinite; }
+.anim-ghost { animation: ghost-float 5.2s ease-in-out infinite; }
+.anim-stamp-in { animation: stamp-pop 280ms steps(4, end) forwards; }
+
+.anim-lantern-flicker {
+  animation: lantern-flicker 1.15s steps(4, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-wisp-orbit {
+  animation: wisp-orbit 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-yokai-march {
+  animation: yokai-march 1.2s steps(2, end) infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-yokai-lookup {
+  animation: yokai-lookup 1.4s steps(3, end) infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-firework {
+  animation: woodblock-firework 1.65s steps(7, end) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-stamp-press {
+  animation: stamp-press 360ms steps(4, end) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 大型和紙提燈（Chochin）左側導覽欄結構 */
+.chochin-body {
+  position: relative;
+  border-radius: 56px / 44px;
+  border-left: 1px solid var(--lantern-edge);
+  border-right: 1px solid var(--lantern-edge);
+  background-color: var(--lantern-mid);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 34px,
+      var(--lantern-rib) 34px,
+      var(--lantern-rib) 35px
+    ),
+    radial-gradient(
+      ellipse 72% 58% at 50% 42%,
+      var(--lantern-top) 0%,
+      var(--lantern-mid) 58%,
+      var(--lantern-edge) 100%
+    );
+  box-shadow: var(--lantern-glow);
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chochin-cap {
+  height: 14px;
+  background-color: var(--lantern-cap);
+  border-top: 2px solid var(--lantern-cap-trim);
+  border-bottom: 2px solid var(--lantern-cap-trim);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.chochin-cord {
+  width: 2px;
+  background-color: var(--lantern-cap-trim);
+}
+
+.chochin-tassel-knot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--lantern-tassel);
+  border: 1.5px solid var(--lantern-cap-trim);
+}
+
+.chochin-tassel-fringe {
+  width: 12px;
+  height: 28px;
+  border-radius: 2px 2px 6px 6px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--lantern-tassel) 0px,
+    var(--lantern-tassel) 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+}
+
+/* 浮世繪版畫雙層細框 */
+.woodblock-frame {
+  position: relative;
+  border: 1px solid var(--ink-border);
+  padding: 6px;
+  background-color: var(--washi-soft);
+}
+
+.woodblock-frame-inner {
+  border: 1px solid var(--ink-border);
+}
+
+/* 日式拉門木格和紙紋理 */
+.fusuma-door {
+  background-color: var(--washi-soft);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 78px,
+      var(--ink-border) 78px,
+      var(--ink-border) 80px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 98px,
+      var(--ink-border) 98px,
+      var(--ink-border) 100px
+    );
+}
+
+.kitsunebi-wisp {
+  opacity: 0.9;
+}
+
+/* 東海道時間軸滑桿（木版畫粗墨線與朱紅印滑塊） */
+input[type="range"].tokaido-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tokaido-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #f2e6ce;
+  border: 2px solid #1c1c1c;
+}
+
+input[type="range"].tokaido-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 28px;
+  margin-top: -13px;
+  background: #c73e3a;
+  border: 2px solid #1c1c1c;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #1c1c1c;
+}
+
+input[type="range"].tokaido-slider::-moz-range-track {
+  height: 6px;
+  background: #f2e6ce;
+  border: 2px solid #1c1c1c;
+}
+
+input[type="range"].tokaido-slider::-moz-range-thumb {
+  width: 20px;
+  height: 26px;
+  background: #c73e3a;
+  border: 2px solid #1c1c1c;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #1c1c1c;
+}
+
+input[type="range"].tokaido-slider:focus-visible {
+  outline: 2px solid #c73e3a;
+  outline-offset: 4px;
+}
+
+.dark input[type="range"].tokaido-slider::-webkit-slider-runnable-track {
+  background: #17263d;
+  border-color: #d9a441;
+}
+
+.dark input[type="range"].tokaido-slider::-webkit-slider-thumb {
+  background: #e06a4b;
+  border-color: #f2e6ce;
+  box-shadow: 2px 2px 0 #0b1524;
+}
+
+.dark input[type="range"].tokaido-slider::-moz-range-track {
+  background: #17263d;
+  border-color: #d9a441;
+}
+
+.dark input[type="range"].tokaido-slider::-moz-range-thumb {
+  background: #e06a4b;
+  border-color: #f2e6ce;
+  box-shadow: 2px 2px 0 #0b1524;
+}
+
+.dark input[type="range"].tokaido-slider:focus-visible {
+  outline-color: #6fc7b8;
+}
+
+/* 手機版簡化動畫 */
+@media (max-width: 767px) {
+  .anim-cloud-left,
+  .anim-cloud-right,
+  .anim-wave-sub {
+    animation: none;
+  }
+
+  .anim-wave-main {
+    animation-duration: 14s;
+  }
+}
+
+@keyframes torii-lantern-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes bg-wisp-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  50% { transform: translate3d(8px, -12px, 0); opacity: 0.72; }
+}
+
+.torii-gate-btn:hover .torii-lantern-hang,
+.torii-gate-btn:focus-visible .torii-lantern-hang,
+.torii-gate-btn[data-active="true"] .torii-lantern-hang {
+  animation: torii-lantern-sway 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.anim-bg-wisp {
+  animation: bg-wisp-drift 7.5s ease-in-out infinite;
+}
+
+@keyframes omikuji-unroll {
+  0% {
+    opacity: 0.4;
+    transform: scaleY(0.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes omikuji-stick-pop {
+  0% {
+    transform: translate3d(0, 18px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes omikuji-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes jiaobei-toss-left {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translate3d(-12px, -52px, 0) rotate(-32deg) scale(1.06);
+  }
+  42% {
+    transform: translate3d(-6px, -68px, 0) rotate(26deg) scale(0.98);
+  }
+  66% {
+    transform: translate3d(-2px, -18px, 0) rotate(-18deg) scale(1.03);
+  }
+  78% {
+    transform: translate3d(0, 4px, 0) rotate(8deg) scale(0.97);
+  }
+  89% {
+    transform: translate3d(0, -10px, 0) rotate(-4deg) scale(1.01);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes jiaobei-toss-right {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  22% {
+    transform: translate3d(14px, -60px, 0) rotate(36deg) scale(1.06);
+  }
+  46% {
+    transform: translate3d(8px, -74px, 0) rotate(-28deg) scale(0.98);
+  }
+  70% {
+    transform: translate3d(2px, -14px, 0) rotate(16deg) scale(1.03);
+  }
+  82% {
+    transform: translate3d(0, 5px, 0) rotate(-8deg) scale(0.97);
+  }
+  92% {
+    transform: translate3d(0, -8px, 0) rotate(3deg) scale(1.01);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes jiaobei-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
+  38% {
+    transform: scaleX(0.45);
+    opacity: 0.16;
+  }
+  78% {
+    transform: scaleX(1.08);
+    opacity: 0.52;
+  }
+  90% {
+    transform: scaleX(0.84);
+    opacity: 0.34;
+  }
+}
+
+@keyframes jiaobei-sheng-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.anim-omikuji-unroll {
+  transform-origin: top center;
+  animation: omikuji-unroll 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-stick-pop {
+  animation: omikuji-stick-pop 420ms steps(5, end) forwards;
+}
+
+.anim-omikuji-fade {
+  animation: omikuji-fade 240ms ease-out forwards;
+}
+
+.anim-jiaobei-left {
+  animation: jiaobei-toss-left 820ms cubic-bezier(0.22, 0.72, 0.3, 1) both;
+}
+
+.anim-jiaobei-right {
+  animation: jiaobei-toss-right 820ms cubic-bezier(0.22, 0.72, 0.3, 1) both;
+}
+
+.anim-jiaobei-shadow {
+  animation: jiaobei-shadow 820ms ease-in-out both;
+}
+
+.anim-jiaobei-ring {
+  animation: jiaobei-sheng-ring 720ms ease-out forwards;
+}
+
+/* 減少動態效果：停用煙火、移動與閃爍動畫 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-cloud-left,
+  .anim-cloud-right,
+  .anim-wave-main,
+  .anim-wave-sub,
+  .anim-ghost,
+  .anim-stamp-in,
+  .anim-lantern-flicker,
+  .anim-wisp-orbit,
+  .anim-yokai-march,
+  .anim-yokai-lookup,
+  .anim-firework,
+  .anim-stamp-press,
+  .anim-bg-wisp,
+  .anim-omikuji-unroll,
+  .anim-stick-pop,
+  .anim-jiaobei-left,
+  .anim-jiaobei-right,
+  .anim-jiaobei-shadow,
+  .anim-jiaobei-ring,
+  .torii-gate-btn:hover .torii-lantern-hang,
+  .torii-gate-btn:focus-visible .torii-lantern-hang,
+  .torii-gate-btn[data-active="true"] .torii-lantern-hang {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 桌機燈籠游標啟用時隱藏原生箭頭 */
+html.lantern-cursor-active,
+html.lantern-cursor-active * {
+  cursor: none !important;
+}
+
+/* 暗色模式：提燈照亮的柔和夜色聚光層 */
+.lantern-vignette {
+  --lx: 50vw;
+  --ly: 50vh;
+  background: radial-gradient(
+    circle 280px at var(--lx) var(--ly),
+    rgba(255, 224, 150, 0) 0%,
+    rgba(10, 18, 34, 0.14) 55%,
+    rgba(6, 12, 24, 0.44) 100%
+  );
+}
+
+/* 新年許願星：從下方飛向首頁夜空與微閃 */
+@keyframes wish-star-fly {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(-12px, 260px, 0) scale(0.65) rotate(-40deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(4px, -10px, 0) scale(1.22) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wish-star-twinkle {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.anim-wish-fly {
+  animation: wish-star-fly 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-wish-twinkle {
+  animation: wish-star-twinkle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wish-fly,
+  .anim-wish-twinkle {
+    animation: none !important;
+  }
+}
+
+/* ===== 跨年倒數日曆動畫 ===== */
+@keyframes gift-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  18% { transform: translate3d(-5px, 0, 0) rotate(-3deg); }
+  38% { transform: translate3d(5px, 0, 0) rotate(3deg); }
+  58% { transform: translate3d(-4px, 0, 0) rotate(-2deg); }
+  78% { transform: translate3d(3px, 0, 0) rotate(1.5deg); }
+}
+
+@keyframes gift-today-glow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes gift-lid-pop {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  45% { transform: translate3d(10px, -42px, 0) rotate(18deg); opacity: 1; }
+  100% { transform: translate3d(26px, -74px, 0) rotate(34deg); opacity: 0; }
+}
+
+@keyframes gift-confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cx, 0px), var(--cy, -60px), 0) rotate(var(--cr, 180deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-op, 0.85);
+  }
+  88% {
+    opacity: var(--snow-op, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bell-swing {
+  0% { transform: rotate(0deg); }
+  18% { transform: rotate(9deg); }
+  38% { transform: rotate(-7deg); }
+  56% { transform: rotate(4.5deg); }
+  76% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes bell-ring-wave {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes striker-hit {
+  0% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(22px, 0, 0); }
+  55% { transform: translate3d(-14px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes tangyuan-steam {
+  0% { transform: translate3d(0, 6px, 0); opacity: 0; }
+  45% { opacity: 0.65; }
+  100% { transform: translate3d(6px, -20px, 0); opacity: 0; }
+}
+
+.anim-gift-shake {
+  animation: gift-shake 460ms ease-in-out;
+}
+
+.anim-gift-today {
+  animation: gift-today-glow 2.4s ease-in-out infinite;
+}
+
+.anim-gift-lid-pop {
+  animation: gift-lid-pop 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-gift-confetti {
+  animation: gift-confetti-burst 760ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+.anim-hero-snow {
+  animation: hero-snow-fall var(--snow-dur, 10s) linear var(--snow-delay, 0s) infinite;
+}
+
+.anim-bell-swing {
+  transform-origin: top center;
+  animation: bell-swing 1100ms cubic-bezier(0.22, 0.68, 0.35, 1);
+}
+
+.anim-bell-wave {
+  animation: bell-ring-wave 900ms ease-out forwards;
+}
+
+.anim-striker-hit {
+  animation: striker-hit 420ms ease-out;
+}
+
+.anim-tangyuan-steam {
+  animation: tangyuan-steam 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-gift-shake,
+  .anim-gift-today,
+  .anim-gift-lid-pop,
+  .anim-gift-confetti,
+  .anim-hero-snow,
+  .anim-bell-swing,
+  .anim-bell-wave,
+  .anim-striker-hit,
+  .anim-tangyuan-steam {
+    animation: none !important;
+  }
+}
+

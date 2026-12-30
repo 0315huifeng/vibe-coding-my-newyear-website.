@@ -1,0 +1,6 @@
+{
+  "name": "小捲毛｜GDGoC 個人網站",
+  "description": "給 GDGoC 社群夥伴看的繁體中文單頁個人網站，記錄資工系學生小捲毛的簡介、技能興趣、作品練習與合作聯絡方式。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
